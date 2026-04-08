@@ -604,7 +604,7 @@ Example: training_export({ dataset_id: "uuid", format: "openai_jsonl", min_quali
     `Get analytics for the 0nAI Training Center.
 
 Example: training_stats({})`,
-    {},
+    z.object({}),
     async () => {
       try {
         const sb = await getSupabase();

@@ -52,9 +52,9 @@ Example: deed_create({
       credentials: z.record(z.record(z.string())).optional().describe("Service credentials: { service: { field: value } }"),
       workflows: z.array(z.any()).optional().describe("Workflow definitions to include"),
       envVars: z.record(z.string()).optional().describe("Environment variables to include"),
-      mcpConfigs: z.record(z.any()).optional().describe("MCP server configurations"),
-      siteProfiles: z.record(z.any()).optional().describe("Site/CRO profiles"),
-      aiBrain: z.record(z.any()).optional().describe("AI agent data, prompts, memory"),
+      mcpConfigs: z.record(z.unknown()).optional().describe("MCP server configurations"),
+      siteProfiles: z.record(z.unknown()).optional().describe("Site/CRO profiles"),
+      aiBrain: z.record(z.unknown()).optional().describe("AI agent data, prompts, memory"),
       output: z.string().optional().describe("Output .0nv file path"),
     },
     async (params) => {

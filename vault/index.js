@@ -291,7 +291,7 @@ Example: vault_verify({ service: "stripe", passphrase: "my-secret-phrase" })`,
     `Show your machine's hardware fingerprint.
 This is the unique identifier used for machine-binding sealed vault files.
 The fingerprint is a SHA-256 hash of: hostname, CPU model, cores, platform, arch, and total memory.`,
-    {},
+    z.object({}),
     async () => {
       const { fingerprint, components } = generateFingerprint();
       return {

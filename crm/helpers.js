@@ -153,7 +153,7 @@ function buildSchema(z, def) {
         field = z.boolean();
         break;
       case "object":
-        field = z.record(z.any());
+        field = z.record(z.unknown());
         break;
       case "array":
         field = z.array(z.any());

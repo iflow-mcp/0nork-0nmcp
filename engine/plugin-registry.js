@@ -347,7 +347,7 @@ export class PluginRegistry {
           schemaFields[p] = z.any().optional().describe(`Body parameter: ${p}`);
         }
         // Accept raw JSON body
-        schemaFields._body = z.record(z.any()).optional().describe("Raw JSON body (merged with named params)");
+        schemaFields._body = z.record(z.unknown()).optional().describe("Raw JSON body (merged with named params)");
       }
 
       server.tool(

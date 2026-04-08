@@ -421,7 +421,7 @@ Give the final synthesized answer.`;
 Shows which API keys are set and which providers are ready.
 
 Example: council_config({})`,
-    {},
+    z.object({}),
     async () => {
       const providers = getAvailableProviders();
       const ready = providers.filter(p => p.ready);

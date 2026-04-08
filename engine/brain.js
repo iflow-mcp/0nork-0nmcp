@@ -154,8 +154,8 @@ Example: brain_build({ brain_id: "uuid", layer: "scenarios", action: "add", item
       brain_id: z.string().describe("Brain ID"),
       layer: z.enum(["knowledge", "reasoning", "behavior", "skills", "scenarios"]).describe("Which layer to build"),
       action: z.enum(["add", "set", "remove", "clear"]).describe("add items, set config, remove by index, clear layer"),
-      items: z.array(z.record(z.any())).optional().describe("Items to add (for knowledge, reasoning, skills, scenarios)"),
-      config: z.record(z.any()).optional().describe("Config to set (for behavior)"),
+      items: z.array(z.record(z.unknown())).optional().describe("Items to add (for knowledge, reasoning, skills, scenarios)"),
+      config: z.record(z.unknown()).optional().describe("Config to set (for behavior)"),
       indices: z.array(z.number()).optional().describe("Indices to remove"),
     },
     async ({ brain_id, layer, action, items, config, indices }) => {
@@ -499,7 +499,7 @@ Example: brain_import({ path: "~/.0n/brains/crm-expert-v1.0.0.brain" })
 Example: brain_import({ brain_data: {...} })`,
     {
       path: z.string().optional().describe("Path to .brain file"),
-      brain_data: z.record(z.any()).optional().describe("Raw brain data JSON"),
+      brain_data: z.record(z.unknown()).optional().describe("Raw brain data JSON"),
       target_llm: z.enum(["claude", "openai", "gemini", "grok", "generic"]).optional().describe("Target LLM format (default: claude)"),
     },
     async ({ path, brain_data, target_llm }) => {

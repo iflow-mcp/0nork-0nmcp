@@ -155,7 +155,7 @@ Examples:
   server.tool(
     "list_connections",
     "List all connected services, their types, and capability counts.",
-    {},
+    z.object({}),
     async () => {
       const connected = connections.list();
 
@@ -188,7 +188,7 @@ Examples:
   server.tool(
     "list_available_services",
     "List all services that can be connected, grouped by category.",
-    {},
+    z.object({}),
     async () => {
       const services = listServices();
       const connected = new Set(connections.keys());
@@ -268,7 +268,7 @@ Examples:
     {
       service: z.string().describe("Service key (e.g., stripe, sendgrid)"),
       endpoint: z.string().describe("Endpoint name from the service catalog"),
-      params: z.record(z.any()).optional().describe("Parameters for the API call"),
+      params: z.record(z.unknown()).optional().describe("Parameters for the API call"),
     },
     async ({ service, endpoint, params }) => {
       const catalog = getService(service);
@@ -324,7 +324,7 @@ Examples:
 - run_workflow({ workflow: "lead-scoring", inputs: { contactSource: "google", projectType: "kitchen" } })`,
       {
         workflow: z.string().describe("Workflow name (without .0n extension) or full file path"),
-        inputs: z.record(z.any()).optional().describe("Input values for the workflow"),
+        inputs: z.record(z.unknown()).optional().describe("Input values for the workflow"),
       },
       async ({ workflow, inputs }) => {
         try {
@@ -360,7 +360,7 @@ Examples:
     server.tool(
       "list_workflows",
       "List all .0n workflow files deployed to ~/.0n/workflows/.",
-      {},
+      z.object({}),
       async () => {
         try {
           const workflows = workflowRunner.listWorkflows();

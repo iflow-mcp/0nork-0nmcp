@@ -46,7 +46,7 @@ Example: vault_container_create({
 })`,
     {
       passphrase: z.string().describe("Encryption passphrase for all layers"),
-      layers: z.record(z.any()).describe("Layer data as { layerName: data }. Valid layers: " + LAYER_NAMES.join(", ")),
+      layers: z.record(z.unknown()).describe("Layer data as { layerName: data }. Valid layers: " + LAYER_NAMES.join(", ")),
       output: z.string().optional().describe("Output file path (default: ~/.0n/vault/<transferId>.0nv)"),
     },
     async ({ passphrase, layers, output }) => {

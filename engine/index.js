@@ -438,15 +438,15 @@ Example: app_build({ name: "Lead Scorer", passphrase: "secret", workflows: {...}
     {
       name: z.string().describe("Application name"),
       passphrase: z.string().describe("Passphrase to encrypt the bundle"),
-      workflows: z.record(z.any()).optional().describe("Workflow definitions { id: workflowDef }"),
-      connections: z.record(z.any()).optional().describe("Connections to include { service: { credentials } }"),
-      endpoints: z.record(z.any()).optional().describe("Endpoint definitions { 'METHOD /path': def }"),
-      operations: z.record(z.any()).optional().describe("Reusable operation definitions { id: def }"),
-      automations: z.record(z.any()).optional().describe("Automation definitions { id: def }"),
+      workflows: z.record(z.unknown()).optional().describe("Workflow definitions { id: workflowDef }"),
+      connections: z.record(z.unknown()).optional().describe("Connections to include { service: { credentials } }"),
+      endpoints: z.record(z.unknown()).optional().describe("Endpoint definitions { 'METHOD /path': def }"),
+      operations: z.record(z.unknown()).optional().describe("Reusable operation definitions { id: def }"),
+      automations: z.record(z.unknown()).optional().describe("Automation definitions { id: def }"),
       environment: z.object({
         variables: z.record(z.string()).optional(),
         secrets: z.record(z.string()).optional(),
-        settings: z.record(z.any()).optional(),
+        settings: z.record(z.unknown()).optional(),
         feature_flags: z.record(z.boolean()).optional(),
       }).optional().describe("Environment configuration"),
       output: z.string().optional().describe("Output file path"),
@@ -603,7 +603,7 @@ Example: app_validate({ bundle: "/path/to/app.0n", passphrase: "secret" })`,
     `List installed .0n applications from ~/.0n/apps/.
 
 Example: app_list({})`,
-    {},
+    z.object({}),
     async () => {
       try {
         if (!existsSync(APPS_DIR)) {
@@ -775,7 +775,7 @@ Example: plugin_execute({
     {
       service: z.string().describe("Service key (e.g., stripe, crm, sendgrid)"),
       endpoint: z.string().describe("Endpoint name from the service catalog (e.g., create_customer, send_email)"),
-      params: z.record(z.any()).optional().describe("Parameters — supports .0n canonical fields (email.0n) and raw service fields"),
+      params: z.record(z.unknown()).optional().describe("Parameters — supports .0n canonical fields (email.0n) and raw service fields"),
       credentials: z.record(z.string()).optional().describe("One-time credentials override (otherwise uses ~/.0n/connections/)"),
     },
     async ({ service, endpoint, params, credentials }) => {
@@ -851,7 +851,7 @@ Example (custom): plugin_build({
 })`,
     {
       service: z.string().optional().describe("Catalog service key (e.g., stripe) — builds from catalog"),
-      spec: z.record(z.any()).optional().describe("Custom plugin spec — builds from definition"),
+      spec: z.record(z.unknown()).optional().describe("Custom plugin spec — builds from definition"),
       save: z.boolean().optional().describe("Save custom plugin to ~/.0n/plugins/ (default: true)"),
     },
     async ({ service, spec, save }) => {
@@ -947,8 +947,8 @@ Example: plugin_create({
       credentialKeys: z.array(z.string()).optional().describe("Required credential keys (default: ['apiKey'])"),
       type: z.string().optional().describe("Category type (e.g., crm, email, payments)"),
       description: z.string().optional().describe("Service description"),
-      endpoints: z.record(z.any()).describe("Endpoint definitions { name: { method, path, body?, query? } }"),
-      fieldMappings: z.record(z.any()).optional().describe("Custom .0n field mappings { 'email.0n': 'user_email' }"),
+      endpoints: z.record(z.unknown()).describe("Endpoint definitions { name: { method, path, body?, query? } }"),
+      fieldMappings: z.record(z.unknown()).optional().describe("Custom .0n field mappings { 'email.0n': 'user_email' }"),
     },
     async ({ key, name, baseUrl, authType, credentialKeys, type, description, endpoints, fieldMappings }) => {
       try {

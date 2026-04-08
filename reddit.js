@@ -121,7 +121,7 @@ export function registerRedditTools(server, z, connections) {
     "reddit_get_mode",
     `Get the current Reddit posting mode and safety status.
 Returns: current mode (manual/auto), rate limit status, disclaimer.`,
-    {},
+    z.object({}),
     async () => {
       const oneHourAgo = Date.now() - 3600000;
       const recentPosts = postHistory.filter((t) => t > oneHourAgo);
@@ -853,7 +853,7 @@ Maximum 3 posts per hour regardless of mode.`,
   server.tool(
     "reddit_get_profile",
     "Get the authenticated Reddit user's profile, karma, and account info.",
-    {},
+    z.object({}),
     async () => {
       const creds = connections.getCredentials("reddit");
       if (!creds?.accessToken) {
